@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Invoice Generator</title><link rel="stylesheet" href="/style.css"></head><body>
+<main><h1>AI Invoice Generator</h1><p>Describe work, review parsed items, save, print/PDF.</p>
+<label>Client <input id="client" value="Acme Ltd"></label>
+<label>Prompt <textarea id="prompt">2 logo designs at 50000, hosting for 30000</textarea></label>
+<button id="parse">Parse with AI (mock if no key)</button>
+<div id="items"></div><p id="totals"></p>
+<button id="save">Save invoice</button><button onclick="window.print()">Print / PDF</button>
+<h2>Saved</h2><ul id="saved"></ul></main><script src="/app.js"></script></body></html>
