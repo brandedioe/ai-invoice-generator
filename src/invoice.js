@@ -1,5 +1,5 @@
-export function computeTotals(items=[],vatRate=0.075){
-  const clean=items.map(i=>({description:String(i.description||'Item'),quantity:Number(i.quantity??1),unitPrice:Number(i.unitPrice??0)}));
+export function computeTotals(items=[],vatRate=0.075){if(!Array.isArray(items)||items.length>100)throw new Error('items must be an array of at most 100');if(!(vatRate>=0&&vatRate<=1))throw new Error('vatRate must be between 0 and 1');
+  const clean=items.map(i=>({description:String(i.description||'Item').slice(0,200),quantity:Number(i.quantity??1),unitPrice:Number(i.unitPrice??0)}));
   for(const i of clean){if(!(i.quantity>0)||!(i.unitPrice>=0))throw new Error('quantity must be >0 and unitPrice >=0');}
   const subtotal=round(clean.reduce((s,i)=>s+i.quantity*i.unitPrice,0));
   const vat=round(subtotal*vatRate); return {items:clean,subtotal,vatRate,vat,total:round(subtotal+vat)};
